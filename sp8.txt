@@ -1,0 +1,9 @@
+I have tested both approaches — application permission and delegated permission.
+
+In Azure App Registration, we currently have only delegated permission configured.
+
+When I tried the delegated flow, it required browser login. However, after attempting to sign in, it showed “you don’t have access,” which indicates that the user account does not have the required SharePoint site access.
+
+Also, since our process is an automated/scheduled job, it runs without any logged-in user. Delegated permission depends on user context, so it is not suitable for this scenario.
+
+Therefore, we need to configure application permission (e.g., Sites.Read.All) in Azure App Registration and grant admin consent. That will allow the application to access SharePoint data directly without requiring user login.
